@@ -60,7 +60,7 @@ const RoadMapDay = ({ day }) => (
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
-    const { report, getReportById, loading, getResumePdf } = useInterview()
+    const { report, getReportById, loading, getResumePdf, error } = useInterview()
     const { interviewId } = useParams()
 
     useEffect(() => {
@@ -71,6 +71,9 @@ const Interview = () => {
 
 
 
+    if (error) {
+        return <main className='analysis-loading'><p role="alert">{error}</p><button onClick={() => getReportById(interviewId)}>Retry report</button><button onClick={() => window.history.back()}>Go back</button></main>
+    }
     if (loading || !report) {
         return (
             <main className='analysis-loading'>
@@ -184,7 +187,7 @@ const Interview = () => {
                             <span className='match-score__value'>{report.matchScore}</span>
                             <span className='match-score__pct'>%</span>
                         </div>
-                        <p className='match-score__sub'>Strong match for this role</p>
+                        <p className='match-score__sub'>{report.matchScore >= 80 ? 'Strong match for this role' : report.matchScore >= 60 ? 'Moderate match for this role' : 'Significant preparation needed'}</p>
                     </div>
 
                     <div className='sidebar-divider' />
