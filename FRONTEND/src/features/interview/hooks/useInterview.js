@@ -35,13 +35,14 @@ export const useInterview = () => {
     }
 
     const getReportById = async (interviewId) => {
+        setError(null)
         setLoading(true)
         let response = null
         try {
             response = await getInterviewReportById(interviewId)
             setReport(response.interviewReport)
         } catch (error) {
-            console.log(error)
+            setError(error.response?.data?.message || "Unable to load report.")
         } finally {
             setLoading(false)
         }
@@ -64,6 +65,7 @@ export const useInterview = () => {
     }
 
     const getResumePdf = async (interviewReportId) => {
+        setError(null)
         setLoading(true)
         let response = null
         try {
@@ -74,9 +76,11 @@ export const useInterview = () => {
             link.setAttribute("download", `resume_${interviewReportId}.pdf`)
             document.body.appendChild(link)
             link.click()
+            link.remove()
+            setTimeout(() => window.URL.revokeObjectURL(url), 1000)
         }
         catch (error) {
-            console.log(error)
+            setError("Unable to generate resume PDF. Please try again.")
         } finally {
             setLoading(false)
         }
