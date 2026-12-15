@@ -1,0 +1,45 @@
+.button {
+  border: none;
+  outline: none;
+  padding-inline: 1.5rem;
+  padding-block: 0.75rem;
+  border-radius: 1rem;
+  width: 50%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+
+  transition: all 0.3s ease-in-out;
+
+  &.primary-button {
+    background-color: rgb(91, 51, 58);
+    color: burlywood;
+  }
+
+  &:active {
+    transform: scale(0.8);
+  }
+}
+
+.logout-button {
+  width: auto;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #2a3348;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #e6edf3;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover:not(:disabled) {
+    background-color: #1c2230;
+    color: #ff2d78;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
